@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SecureBox Audit Report (Sample)</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Segoe UI', system-ui, sans-serif; background: #0f1419; color: #e6edf3; }
+  .header { background: linear-gradient(135deg, #1a2332, #0d1117); padding: 2rem; border-bottom: 1px solid #30363d; }
+  .header h1 { font-size: 1.75rem; color: #58a6ff; margin-bottom: 0.5rem; }
+  .meta { color: #8b949e; font-size: 0.9rem; margin-top: 0.35rem; }
+  .score-bar { margin-top: 1rem; height: 8px; background: #21262d; border-radius: 4px; overflow: hidden; }
+  .score-fill { height: 100%; width: 72%; background: linear-gradient(90deg, #238636, #3fb950); }
+  .cards { display: flex; gap: 1rem; padding: 1.5rem 2rem; flex-wrap: wrap; }
+  .card { flex: 1; min-width: 120px; padding: 1rem; border-radius: 8px; text-align: center; }
+  .card.pass { background: #23863633; border: 1px solid #3fb950; }
+  .card.fail { background: #da363333; border: 1px solid #f85149; }
+  .card.warn { background: #9e6a0333; border: 1px solid #d29922; }
+  .card .num { font-size: 2rem; font-weight: 700; }
+  .section { margin: 0 2rem 1.5rem; border: 1px solid #30363d; border-radius: 8px; overflow: hidden; }
+  .section-title { background: #161b22; color: #f0f6fc; padding: 0.85rem 1.25rem; font-size: 1.05rem; font-weight: 600; border-bottom: 1px solid #30363d; }
+  table { width: 100%; border-collapse: collapse; }
+  th, td { padding: 0.65rem 1rem; text-align: left; border-bottom: 1px solid #21262d; }
+  th { background: #161b22; color: #8b949e; font-size: 0.85rem; }
+  .badge { display: inline-block; padding: 0.2rem 0.6rem; border-radius: 4px; font-size: 0.75rem; font-weight: 600; }
+  .badge.pass { background: #238636; color: #fff; }
+  .badge.fail { background: #da3633; color: #fff; }
+  .badge.warn { background: #9e6a03; color: #fff; }
+  .footer { padding: 1.5rem 2rem; color: #8b949e; font-size: 0.85rem; border-top: 1px solid #30363d; }
+</style>
+</head>
+<body>
+<div class="header">
+  <h1>SecureBox Audit Report</h1>
+  <p class="meta">Host: fedora-lab | OS: Fedora Linux 40 | Kernel: 6.8.0 | 2026-05-18 14:30:00</p>
+  <p class="meta">Security score: 72% (9 PASS, 2 FAIL, 2 WARN)</p>
+  <div class="score-bar"><div class="score-fill"></div></div>
+</div>
+<div class="cards">
+  <div class="card pass"><div class="num">9</div><div>PASS</div></div>
+  <div class="card fail"><div class="num">2</div><div>FAIL</div></div>
+  <div class="card warn"><div class="num">2</div><div>WARN</div></div>
+</div>
+<div class="section">
+  <div class="section-title">&#128100; User &amp; Password Audit</div>
+  <table>
+    <thead><tr><th>Check</th><th>Status</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td>SSH root login</td><td><span class="badge pass">PASS</span></td><td>PermitRootLogin no</td></tr>
+      <tr><td>Empty password</td><td><span class="badge fail">FAIL</span></td><td>User testuser has weak hash</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="section">
+  <div class="section-title">&#128268; Open Port Scan</div>
+  <table>
+    <thead><tr><th>Check</th><th>Status</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td>Risky port 23</td><td><span class="badge fail">FAIL</span></td><td>Telnet listening</td></tr>
+      <tr><td>Listener count</td><td><span class="badge warn">WARN</span></td><td>5 ports open</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="section">
+  <div class="section-title">&#9881;&#65039; Service &amp; Firewall Check</div>
+  <table>
+    <thead><tr><th>Check</th><th>Status</th><th>Details</th></tr></thead>
+    <tbody>
+      <tr><td>firewalld</td><td><span class="badge pass">PASS</span></td><td>firewalld is running</td></tr>
+    </tbody>
+  </table>
+</div>
+<div class="footer">Sample preview — generated report will match this layout.</div>
+</body>
+</html>
